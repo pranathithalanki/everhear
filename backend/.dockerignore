@@ -1,0 +1,12 @@
+.venv
+__pycache__
+*.pyc
+.env
+.env.*
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.mp3
+.git
