@@ -142,6 +142,103 @@ Full AI mode enables:
 
 No private API credentials are included in this repository.
 
+## Demo Verification Guide for Evaluators
+
+EverHear supports two evaluation modes. The default keyless mode demonstrates the core voice-first workflow without requiring private API credentials. Full AI mode demonstrates the complete intelligent and multilingual experience.
+
+### 1. Verify the Keyless Voice Workflow
+
+**No API key required.**
+
+1. Clone the repository and run `docker compose up`.
+2. Open http://localhost:3000 in Google Chrome.
+3. Sign in using the patient demo credentials.
+4. Open **Ask EverHear** and select an approved demonstration care plan.
+5. Select English as the interaction language.
+6. Allow microphone access when prompted.
+7. Speak a question about a medication listed in the approved care plan.
+8. Submit the transcribed question.
+
+**Expected behaviour:**
+
+- Spoken input is converted into text.
+- The assistant processes the question against the approved care plan.
+- A relevant response or clarification is displayed.
+- The response is read aloud when voice playback is enabled.
+
+### 2. Suggested Demo Questions
+
+Use the medication names and instructions displayed in the selected demonstration care plan.
+
+| Question | Expected behaviour |
+|---|---|
+| When should I take Sample Tablet A? | Retrieves its approved medication timing, if listed in the selected plan. |
+| When should I take my medicine? | Requests clarification if multiple medications are present. |
+| What is the dosage of Sample Tablet A? | Retrieves the recorded dosage, if available. |
+
+Keyless mode uses a limited rule-based response engine. It is not intended to support the full range of natural-language questions available in AI mode.
+
+### 3. Verify Doctor Review and Approval
+
+**No API key required for preloaded consultations.**
+
+1. Sign out of the patient account.
+2. Sign in using the doctor demo credentials.
+3. Open a pending demonstration consultation.
+4. Review the consultation transcript and generated care plan.
+5. Correct or complete the instructions where necessary.
+6. Confirm that the care plan has been reviewed.
+7. Approve the consultation.
+8. Sign back into the patient account and verify that the approved care plan is accessible.
+
+This workflow demonstrates EverHear's human-in-the-loop verification mechanism.
+
+### 4. Verify the Full AI Experience
+
+**Requires a Gemini API key configured in `.env`.**
+
+Full AI mode enables evaluation of:
+
+- Live consultation transcription and structured instruction extraction.
+- Prescription image recognition.
+- Discrepancy detection between consultation instructions and prescriptions.
+- Contextual follow-up questions.
+- English and Telugu voice interaction.
+- Multilingual spoken responses.
+- Responses grounded in doctor-approved care instructions.
+
+### 5. Feature Availability by Mode
+
+| Feature | Keyless Mode | Full AI Mode |
+|---|---|---|
+| Docker startup | Yes | Yes |
+| Patient and doctor authentication | Yes | Yes |
+| Synthetic demonstration consultations | Yes | Yes |
+| Doctor review and approval | Yes | Yes |
+| English voice input | Yes | Yes |
+| English spoken responses | Yes | Yes |
+| Rule-based recovery assistance | Yes | Yes, as a limited fallback where supported |
+| AI-powered contextual assistance | No | Yes |
+| Live care plan extraction | No | Yes |
+| Prescription recognition | No | Yes |
+| Telugu voice interaction | No | Yes |
+
+### 6. Fresh-Clone Verification
+
+The keyless English voice workflow has been manually tested using a fresh clone of the public GitHub repository, without creating a `.env` file or configuring a Gemini API key.
+
+The application successfully accepted spoken English input, processed a recovery question and returned a spoken response.
+
+### Troubleshooting
+
+- **Microphone not working:** Use Google Chrome and allow microphone permissions.
+- **Telugu transcription requires an API key:** This is expected in keyless mode. Switch to English or configure full AI mode.
+- **Incorrect medication recognition:** Repeat the medication name clearly or correct the transcribed question before submitting.
+- **No spoken response:** Ensure voice playback is enabled and browser audio is not muted.
+- **Network issues:** Browser speech recognition and external AI and speech services may require internet connectivity.
+
+All demonstration consultations contain fictional medical information. EverHear is a hackathon prototype and is not intended for clinical use.
+
 ## System Architecture
 
 ```text
